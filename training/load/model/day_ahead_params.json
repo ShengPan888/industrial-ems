@@ -1,0 +1,16 @@
+{
+ "params": {
+  "objective": "reg:squarederror",
+  "tree_method": "hist",
+  "max_depth": 3,
+  "min_child_weight": 1,
+  "subsample": 1.0,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1,
+  "reg_alpha": 10,
+  "learning_rate": 0.05,
+  "nthread": 2
+ },
+ "n_trees": 497,
+ "seed": 42
+}

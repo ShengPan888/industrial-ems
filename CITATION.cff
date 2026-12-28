@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "本项目已用于学术论文研究。如有借鉴，请注明来源并引用。"
+type: software
+title: "Industrial EMS: 工业园区源荷预测、优化调度与需求响应平台"
+authors:
+  - family-names: Pan
+    given-names: Sheng
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT
+keywords:
+  - energy management system
+  - industrial park
+  - demand response
+  - microgrid
+  - mixed-integer linear programming
+  - large language model

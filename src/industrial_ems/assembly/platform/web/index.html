@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>{{园区名}}微电网能量管理平台</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="hd"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19.5 9.5H13Z" fill="#fff"/></svg></span><div><b>{{园区名}}微电网能量管理平台</b><small>源荷预测 · 优化调度 · 需求响应 · 智能问答</small></div></div>
+ <div class="hr"><div class="ck" id="ck"></div><button class="aib" id="pd">政策标准查询</button><button class="aib" id="ai">AI 能源助手</button><button class="bell" id="bell" aria-label="消息通知" aria-expanded="false"></button></div></header>
+<div class="app"><nav id="nav" aria-label="页面"></nav><div class="pane">
+<div class="sub-h"><h1 id="title"></h1><div class="tabs" id="tabs"></div><div class="ctx"><button class="b g" id="spd" style="display:none">速度 ×1</button><button class="b" id="adv" style="display:none"></button></div></div>
+<main id="main"></main>
+<footer><span>研究演示：数据为合成数据，邀约与时间为模拟</span><span class="fr"><span id="st"></span><button id="rs">重新演示</button><button id="kb">设置</button></span></footer></div></div>
+<div class="ml" id="ml" aria-label="消息列表"></div><div class="toast" id="toast" role="status"></div>
+<aside class="dr" id="dr" inert aria-label="能源助手"><div class="dh"><b id="dt">AI 能源助手</b><button id="ax" aria-label="关闭">×</button></div><div class="al" id="al" aria-live="polite"></div><div class="ah" id="ah"></div><div class="ab"><textarea id="aq" rows="2" maxlength="300" placeholder="输入问题，回车发送" aria-label="问题"></textarea><button class="b" id="as">发送</button></div></aside>
+<dialog id="dk"><h2>设置</h2><p class="sub">智能服务密钥（DeepSeek）。只保存在这台电脑的用户目录里。</p><input type="password" id="kv" autocomplete="off" placeholder="粘贴密钥" aria-label="密钥"><div id="kl" style="margin-top:10px;font-size:13px"></div><div class="row"><button class="b" id="ks">保存</button><button class="b g" id="kc">取消</button></div></dialog>
+<dialog id="dr2"><h2>重新演示</h2><p class="sub">时间回到2026年9月23日10:00。选择收到的邀约：</p><div id="rl" class="rl"></div><div class="row"><button class="b" id="ro">开始</button><button class="b g" id="rc">取消</button></div></dialog>
+<div id="msg" role="alert"></div><div id="busy">正在处理……</div>
+<script>const PARK="{{园区名}}";</script><script src="/static/echarts.min.js"></script><script src="/static/app.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+name: Retrain models
+# 从头生成数据并训练四个模型，检查流程能否跑通。耗时较长，只手动触发
+on:
+  workflow_dispatch:
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev,train]"
+      - run: python training/run_all.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metrics
+          path: training/metrics.json

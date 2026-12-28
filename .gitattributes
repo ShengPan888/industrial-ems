@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+# 模型和数据按原始字节保存：平台用文件校验值判断数据有没有换过
+**/assets/** -text
+training/data/** -text
+*.pt binary
+*.npz binary
+*.gz binary
+*.png binary
+# 不计入 GitHub 的语言统计
+src/industrial_ems/assembly/platform/web/echarts.min.js linguist-vendored
+**/assets/** linguist-generated

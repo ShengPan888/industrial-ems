@@ -1,0 +1,40 @@
+# 运行时文件：数据库、大模型调用记录、生成的报告、用户导入的知识库
+runtime/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# 密钥、许可证和本机设置
+.env
+.env.*
+*.key
+gurobi.lic
+scripts/windows/local_env.bat
+
+# 训练产物。平台使用的模型在 src/ 的 assets 里，这里只保留选定的超参数
+training/**/output/
+training/pv/day_ahead/model/best_model.pt
+training/pv/intraday/model/
+training/load/model/*
+!training/load/model/*_params.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# 编辑器、系统和临时文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+*.bak
+*.tmp
+*.zip
