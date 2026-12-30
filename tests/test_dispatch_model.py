@@ -6,7 +6,7 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 from industrial_ems.core.contracts import 现场限制, 邀约
 from industrial_ems.core.errors import 输入有误
 from industrial_ems.domains.load.flexibility import 设备能力
-from industrial_ems.domains.dispatch.replay import 价格系数, 响应补偿, 运行结算
+from industrial_ems.domains.dispatch.replay import 价格系数, 能碳指标, 响应补偿, 运行结算
 from industrial_ems.inference.dispatch import 计算方案, 评估能力
 from industrial_ems.inference.forecasting import 数据
 from industrial_ems.integration.solver import 解日前
@@ -103,6 +103,11 @@ def test_settlement_by_hand():
     assert r["费用"] == pytest.approx(450 * 1 - 100 * 0.4 + 100 * 0.1) and r["碳排放"] == 225.0
     x = 响应补偿(dict(负荷=np.full(4, 950.0)), [100.0], [1000.0], P)[0]                # 原本低 50，又削减 100
     assert (x["实际响应"], x["计费电量"], x["补偿_基线"]) == (150.0, 100.0, 400.0)
+
+
+def test_energy_carbon_metrics_by_hand():
+    assert 能碳指标(200.0, 120.0, 100.0, 20.0) == dict(绿电占比=40.0, 光伏消纳率=80.0)
+    assert 能碳指标(0.0, 0.0, 0.0, 0.0) == dict(绿电占比=None, 光伏消纳率=None)
 
 
 def test_price_factor():

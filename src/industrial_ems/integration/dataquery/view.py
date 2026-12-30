@@ -4,6 +4,7 @@ from functools import cached_property
 import numpy as np
 
 from ...core.project.clock import 刻, 点, 算例日
+from ...domains.dispatch.replay import 能碳指标
 from .schema import 全天列, 功率列, 核算列, 汇总列
 
 
@@ -93,12 +94,13 @@ class 视图:
 
     def 执行结果(self):
         实, 比, 计 = self.运行(算例日), self.运行(算例日, "不参与对比"), self.计划("当前")
-        无 = self.计划("不参与")
+        无, 源 = self.计划("不参与"), self.源荷(算例日)
 
         def 汇(c, p):
             a = self.账(c)
             净 = np.repeat(np.array(p["购电"]) - np.array(p["上网"]), 4)
             return dict(费用=a["运行费用"], 购电费=a["购电费"], 上网收入=a["上网收入"], 损耗费=a["储能损耗费"], 购电量=a["购电量"], 上网电量=a["上网电量"], 充电量=a["充电量"], 放电量=a["放电量"],
-                        偏差电量=float(np.abs(c["购电"] - c["上网"] - 净).sum() / 4), 碳排放=a["碳排放"])
+                        偏差电量=float(np.abs(c["购电"] - c["上网"] - 净).sum() / 4), 碳排放=a["碳排放"],
+                        **能碳指标((源["负荷"] - c["削减"] + c["补用电"]).sum() / 4, a["购电量"], 源["光伏"].sum() / 4, a["上网电量"]))
         列 = lambda c, *去: {k: v.tolist() for k, v in c.items() if k not in 去}
         return dict(不参与=汇(比, 无), 参与=汇(实, 计), **self.全天核算, 逐时结算=self.逐时核算, 曲线=列(实), 曲线_不参与=列(比, "削减", "补用电"))

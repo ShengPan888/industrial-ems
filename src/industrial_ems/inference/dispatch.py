@@ -12,7 +12,7 @@ from time import perf_counter
 import numpy as np
 
 from ..core.contracts import 现场限制, 邀约
-from ..domains.dispatch.replay import 响应补偿, 运行结算
+from ..domains.dispatch.replay import 能碳指标, 响应补偿, 运行结算
 from ..core.project.settings import 动辅设备
 from ..domains.load import 可削减功率
 from ..integration.project import 数据
@@ -58,8 +58,9 @@ def 不参与(日, 做日内):
     return a, (_日内(d, a, D.参数) if 做日内 else None)
 
 
-def _汇总(r):
-    return {k: float(r[k]) for k in ("费用", "购电费", "上网收入", "损耗费", "购电量", "上网电量", "充电量", "放电量", "偏差电量", "碳排放")}
+def _汇总(r, d):
+    出 = {k: float(r[k]) for k in ("费用", "购电费", "上网收入", "损耗费", "购电量", "上网电量", "充电量", "放电量", "偏差电量", "碳排放")}
+    return {**出, **能碳指标((d["负荷"] - r["DR"] + r["补"]).sum() / 4, 出["购电量"], d["光伏"].sum() / 4, 出["上网电量"])}
 
 
 def 计算方案(y=None, 限制=None, 做日内=True):
@@ -99,7 +100,7 @@ def 计算方案(y=None, 限制=None, 做日内=True):
     补 = float(sum(x["补偿_基线"] for x in 行))
     节 = 甲运行["费用"] - 乙运行["费用"]
     结果["执行"] = dict(
-        不参与=_汇总(甲运行), 参与=_汇总(乙运行), 费用节约=节, 响应补偿=补, 响应收益=节 + 补,
+        不参与=_汇总(甲运行, d), 参与=_汇总(乙运行, d), 费用节约=节, 响应补偿=补, 响应收益=节 + 补,
         少购电量=甲运行["购电量"] - 乙运行["购电量"], 减排=甲运行["碳排放"] - 乙运行["碳排放"],
         逐时结算=[{k: (v if isinstance(v, str) else float(v)) for k, v in x.items()} for x in 行],
         曲线={k: 乙运行[v].tolist() for k, v in dict(购电="购", 上网="售", 充电="ch", 放电="dis", 削减="DR", 补用电="补", 储能电量="E").items()},

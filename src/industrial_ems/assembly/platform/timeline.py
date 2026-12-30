@@ -10,6 +10,7 @@ import numpy as np
 from ...core.contracts import 已同意参与, 方案已出
 from ...core.errors import 输入有误
 from ...core.project.clock import 响应日, 应邀结果, 日终, 核算时刻, 点 as _点, 算例日, 起点, 预测发布
+from ...domains.dispatch.replay import 能碳指标
 from ...domains.forecasting import 精度
 from ...inference.dispatch import 滚动窗口
 from ..dr_workflow.ledger import 数据库
@@ -39,6 +40,7 @@ def 全天(v, 日):
         raise RuntimeError(f"能流不平衡，相差{差:.1f} kWh")
     账 = v.账(c)
     return dict(日期=日, 名称=日名(日), 能流=流, 削减电量=量(c["削减"]), 光伏自用=流["光伏发电"] - 流["余电上网"],
+                **能碳指标(流["园区用电"], 流["电网购电"], 流["光伏发电"], 流["余电上网"]),
                 费用={k: 账[k] for k in ("购电费", "上网收入", "储能损耗费", "运行费用")}, 碳排放=账["碳排放"], 日末电量=float(c["储能电量"][-1]),
                 曲线={k: c[k].tolist() for k in ("负荷", "光伏", "购电")})
 
